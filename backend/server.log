@@ -1,0 +1,75 @@
+Watching for file changes with StatReloader
+[01/Apr/2026 02:01:14] "POST /api/users/register/ HTTP/1.1" 201 636
+[01/Apr/2026 02:01:36] "OPTIONS /api/users/register/ HTTP/1.1" 200 0
+Bad Request: /api/users/register/
+[01/Apr/2026 02:01:36] "POST /api/users/register/ HTTP/1.1" 400 82
+[01/Apr/2026 02:03:32] "OPTIONS /api/users/register/ HTTP/1.1" 200 0
+Bad Request: /api/users/register/
+[01/Apr/2026 02:03:32] "POST /api/users/register/ HTTP/1.1" 400 193
+Bad Request: /api/users/register/
+[01/Apr/2026 02:04:21] "POST /api/users/register/ HTTP/1.1" 400 114
+Bad Request: /api/users/register/
+[01/Apr/2026 02:04:35] "POST /api/users/register/ HTTP/1.1" 400 83
+[01/Apr/2026 02:04:43] "POST /api/users/register/ HTTP/1.1" 201 636
+C:\Users\jobmo\OneDrive\Desktop\darubini-tours\backend\users\serializers.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+April 01, 2026 - 02:01:13
+Django version 4.2, using settings 'darubini_project.settings'
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CTRL-BREAK.
+
+Watching for file changes with StatReloader
+[01/Apr/2026 02:05:28] "POST /api/users/register/ HTTP/1.1" 201 635
+Bad Request: /api/users/register/
+[01/Apr/2026 02:06:26] "POST /api/users/register/ HTTP/1.1" 400 112
+[01/Apr/2026 02:06:39] "OPTIONS /api/users/login/ HTTP/1.1" 200 0
+Unauthorized: /api/users/login/
+[01/Apr/2026 02:06:39] "POST /api/users/login/ HTTP/1.1" 401 31
+[01/Apr/2026 02:09:38] "POST /api/users/login/ HTTP/1.1" 200 625
+[01/Apr/2026 02:09:38] "OPTIONS /api/tours/?page=1 HTTP/1.1" 200 0
+[01/Apr/2026 02:09:38] "GET /api/tours/?page=1 HTTP/1.1" 200 52
+[01/Apr/2026 02:09:38] "GET /api/tours/?page=1 HTTP/1.1" 200 52
+[01/Apr/2026 02:09:54] "OPTIONS /api/bookings/ HTTP/1.1" 200 0
+[01/Apr/2026 02:09:54] "OPTIONS /api/bookings/ HTTP/1.1" 200 0
+[01/Apr/2026 02:09:54] "GET /api/bookings/ HTTP/1.1" 200 52
+[01/Apr/2026 02:09:54] "GET /api/bookings/ HTTP/1.1" 200 52
+[01/Apr/2026 02:10:04] "GET /api/tours/?page=1 HTTP/1.1" 200 52
+[01/Apr/2026 02:10:04] "GET /api/tours/?page=1 HTTP/1.1" 200 52
+[01/Apr/2026 02:10:08] "GET /api/bookings/ HTTP/1.1" 200 52
+[01/Apr/2026 02:10:08] "GET /api/bookings/ HTTP/1.1" 200 52
+[01/Apr/2026 02:10:09] "GET /api/tours/?page=1 HTTP/1.1" 200 52
+[01/Apr/2026 02:10:09] "GET /api/tours/?page=1 HTTP/1.1" 200 52
+[01/Apr/2026 02:10:14] "GET /api/bookings/ HTTP/1.1" 200 52
+[01/Apr/2026 02:10:14] "GET /api/bookings/ HTTP/1.1" 200 52
+[01/Apr/2026 02:13:23] "OPTIONS /api/users/profile/ HTTP/1.1" 200 0
+[01/Apr/2026 02:13:23] "GET /api/bookings/ HTTP/1.1" 200 52
+[01/Apr/2026 02:13:23] "OPTIONS /api/users/profile/ HTTP/1.1" 200 0
+[01/Apr/2026 02:13:23] "GET /api/users/profile/ HTTP/1.1" 200 128
+[01/Apr/2026 02:13:23] "GET /api/bookings/ HTTP/1.1" 200 52
+[01/Apr/2026 02:13:23] "GET /api/users/profile/ HTTP/1.1" 200 128
+[01/Apr/2026 02:13:47] "GET /api/users/profile/ HTTP/1.1" 200 128
+[01/Apr/2026 02:13:47] "GET /api/bookings/ HTTP/1.1" 200 52
+[01/Apr/2026 02:13:47] "GET /api/users/profile/ HTTP/1.1" 200 128
+[01/Apr/2026 02:13:47] "GET /api/bookings/ HTTP/1.1" 200 52
+[01/Apr/2026 02:13:49] "GET /api/users/profile/ HTTP/1.1" 200 128
+[01/Apr/2026 02:14:27] "GET /api/tours/?page=1 HTTP/1.1" 200 52
+[01/Apr/2026 02:14:27] "GET /api/tours/?page=1 HTTP/1.1" 200 52
+[01/Apr/2026 02:14:39] "GET /api/bookings/ HTTP/1.1" 200 52
+[01/Apr/2026 02:14:39] "GET /api/bookings/ HTTP/1.1" 200 52
+[01/Apr/2026 02:22:01] "GET /api/users/profile/ HTTP/1.1" 200 128
+[01/Apr/2026 02:22:01] "GET /api/bookings/ HTTP/1.1" 200 52
+[01/Apr/2026 02:22:01] "GET /api/users/profile/ HTTP/1.1" 200 128
+[01/Apr/2026 02:22:01] "GET /api/bookings/ HTTP/1.1" 200 52
+[01/Apr/2026 02:22:10] "GET /api/tours/?page=1 HTTP/1.1" 200 52
+[01/Apr/2026 02:22:10] "GET /api/tours/?page=1 HTTP/1.1" 200 52
+[01/Apr/2026 02:22:17] "GET /api/bookings/ HTTP/1.1" 200 52
+[01/Apr/2026 02:22:17] "GET /api/bookings/ HTTP/1.1" 200 52
+[01/Apr/2026 02:24:43] "GET /api/tours/?page=1 HTTP/1.1" 200 52
+[01/Apr/2026 02:24:43] "GET /api/tours/?page=1 HTTP/1.1" 200 52
+[01/Apr/2026 02:25:01] "GET /api/bookings/ HTTP/1.1" 200 52
+[01/Apr/2026 02:25:01] "GET /api/bookings/ HTTP/1.1" 200 52
+[01/Apr/2026 02:25:06] "GET /api/tours/?page=1 HTTP/1.1" 200 52
+[01/Apr/2026 02:25:06] "GET /api/tours/?page=1 HTTP/1.1" 200 52
+[01/Apr/2026 02:25:38] "GET /api/users/profile/ HTTP/1.1" 200 128

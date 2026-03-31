@@ -1,0 +1,171 @@
+/* Payment Page Styles - Darubini Travels */
+
+.payment-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin: 40px 0;
+  background: white;
+  padding: 40px;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(139, 90, 43, 0.1);
+}
+
+@media (max-width: 768px) {
+  .payment-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+.payment-summary,
+.payment-form {
+  background: white;
+}
+
+.payment-summary h2,
+.payment-form h2 {
+  font-size: 22px;
+  margin-bottom: 24px;
+  color: var(--text-color);
+  font-weight: 700;
+  border-bottom: 2px solid var(--primary-color);
+  padding-bottom: 16px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  color: var(--text-light);
+  font-size: 15px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.summary-item span:first-child {
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.summary-divider {
+  height: 3px;
+  background: var(--gradient-primary);
+  margin: 20px 0;
+  border-radius: 2px;
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-top: 20px;
+}
+
+.summary-total span:last-child {
+  color: var(--primary-color);
+}
+
+.payment-info {
+  background: linear-gradient(135deg, rgba(139, 90, 43, 0.1) 0%, rgba(210, 105, 30, 0.1) 100%);
+  padding: 16px 20px;
+  border-radius: var(--border-radius-sm);
+  margin-bottom: 24px;
+  font-size: 14px;
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgba(139, 90, 43, 0.2);
+}
+
+.payment-info svg {
+  width: 24px;
+  height: 24px;
+  color: var(--primary-color);
+  flex-shrink: 0;
+}
+
+.demo-card {
+  background: linear-gradient(135deg, #FFF8F0 0%, #FAF6F0 100%);
+  padding: 20px;
+  border-radius: var(--border-radius-md);
+  margin-bottom: 24px;
+  border-left: 4px solid var(--secondary-color);
+}
+
+.demo-card h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+.demo-card p {
+  font-size: 14px;
+  margin: 8px 0;
+  color: var(--text-light);
+  font-family: 'Courier New', monospace;
+  background: white;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+.btn-pay {
+  width: 100%;
+  padding: 16px;
+  background: var(--gradient-primary);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius-sm);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-pay:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-pay:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-pay svg {
+  width: 20px;
+  height: 20px;
+}
+
+.btn-secondary {
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  color: var(--text-light);
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-light);
+  border-color: var(--text-light);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

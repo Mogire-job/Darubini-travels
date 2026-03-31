@@ -1,0 +1,172 @@
+/* My Bookings Page Styles - Darubini Travels */
+
+.bookings-header {
+  text-align: center;
+  margin: 50px 0;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #FAF6F0 0%, #FFF8F0 100%);
+  border-radius: var(--border-radius-lg);
+}
+
+.bookings-header h1 {
+  font-size: 36px;
+  color: var(--text-color);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.bookings-header p {
+  color: var(--text-light);
+  font-size: 16px;
+}
+
+.bookings-list {
+  display: grid;
+  gap: 24px;
+  margin: 40px 0;
+}
+
+.booking-card {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s;
+  border: 1px solid rgba(139, 90, 43, 0.1);
+}
+
+.booking-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.booking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.booking-header h3 {
+  font-size: 24px;
+  color: var(--text-color);
+  margin: 0;
+  font-weight: 700;
+}
+
+.status {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-confirmed {
+  background: linear-gradient(135deg, rgba(46, 125, 50, 0.15) 0%, rgba(76, 175, 80, 0.15) 100%);
+  color: var(--success-color);
+  border: 1px solid rgba(46, 125, 50, 0.3);
+}
+
+.status-pending {
+  background: linear-gradient(135deg, rgba(230, 81, 0, 0.15) 0%, rgba(255, 152, 0, 0.15) 100%);
+  color: var(--warning-color);
+  border: 1px solid rgba(230, 81, 0, 0.3);
+}
+
+.status-cancelled {
+  background: linear-gradient(135deg, rgba(198, 40, 40, 0.15) 0%, rgba(244, 67, 54, 0.15) 100%);
+  color: var(--error-color);
+  border: 1px solid rgba(198, 40, 40, 0.3);
+}
+
+.booking-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-item .label {
+  font-size: 12px;
+  color: var(--text-light);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.detail-item span:last-child {
+  font-size: 16px;
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+.detail-item .price {
+  font-size: 24px;
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.booking-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+.btn-cancel {
+  padding: 12px 24px;
+  background: rgba(198, 40, 40, 0.1);
+  color: var(--error-color);
+  border: 2px solid var(--error-color);
+  border-radius: var(--border-radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-cancel:hover {
+  background: var(--error-color);
+  color: white;
+}
+
+.no-bookings {
+  text-align: center;
+  padding: 80px 40px;
+  background: white;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.no-bookings-icon {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 24px;
+  opacity: 0.3;
+}
+
+.no-bookings h3 {
+  font-size: 24px;
+  color: var(--text-color);
+  margin-bottom: 12px;
+}
+
+.no-bookings p {
+  color: var(--text-light);
+  font-size: 16px;
+  margin-bottom: 24px;
+}
+
+.no-bookings .btn {
+  display: inline-flex;
+}
