@@ -1,4 +1,4 @@
-# DARUBINI TOURS
+# DARUBINI TRAVELS
 
 A full-stack web application for tour booking and management.
 
@@ -14,33 +14,34 @@ A full-stack web application for tour booking and management.
 
 ```
 darubini-tours/
-├── backend/          # Django project
-├── frontend/         # React Vite project
-├── docs/             # Documentation
+├── backend/          # Django REST API
+├── frontend/         # React Vite app
+├── .env              # Environment variables
+├── .env.example      # Environment template
+├── .gitignore        # Git ignore rules
 └── README.md         # This file
 ```
 
-## Development Setup
+## Quick Start
 
-### Backend Setup
+### Backend
 
-1. Navigate to `backend/` directory
-2. Create virtual environment: `python -m venv venv`
-3. Activate: `venv\Scripts\activate` (Windows) or `source venv/bin/activate` (macOS/Linux)
-4. Install dependencies: `pip install -r requirements.txt`
-5. Run migrations: `python manage.py migrate`
-6. Create superuser: `python manage.py createsuperuser`
-7. Start server: `python manage.py runserver`
+```bash
+cd backend
+python -m venv venv
+venv\Scripts\activate  # Windows
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
 
-Backend will run on: `http://localhost:8000`
+### Frontend
 
-### Frontend Setup
-
-1. Navigate to `frontend/` directory
-2. Install dependencies: `npm install`
-3. Start dev server: `npm run dev`
-
-Frontend will run on: `http://localhost:5173`
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
 ## Features
 
@@ -52,18 +53,19 @@ Frontend will run on: `http://localhost:5173`
 
 ## API Endpoints
 
-- `GET /api/tours/` - List all tours
-- `GET /api/tours/{id}/` - Get tour details
-- `POST /api/users/register/` - User registration
-- `POST /api/users/login/` - User login
-- `GET /api/bookings/` - Get user's bookings
-- `POST /api/bookings/` - Create booking
-- `POST /api/payments/initiate/` - Initiate payment
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/tours/` | List all tours |
+| GET | `/api/tours/{id}/` | Get tour details |
+| POST | `/api/users/register/` | User registration |
+| POST | `/api/users/login/` | User login |
+| GET | `/api/users/profile/` | Get user profile |
+| GET | `/api/bookings/` | List user bookings |
+| POST | `/api/bookings/` | Create booking |
+| POST | `/api/payments/initiate/` | Initiate payment |
 
-## Contributing
+## URLs
 
-Please follow the development setup instructions above.
-
-## License
-
-MIT
+- Frontend: http://localhost:5173
+- Backend API: http://localhost:8000/api/
+- Admin: http://localhost:8000/admin/

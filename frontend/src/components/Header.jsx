@@ -27,7 +27,7 @@ export const Header = () => {
 
   const handleLogout = () => {
     logout();
-    navigate('/login');
+    navigate('/');
   };
 
   const getInitials = (username) => {
@@ -38,7 +38,7 @@ export const Header = () => {
   return (
     <header className="header">
       <div className="container header-content">
-        <div className="logo" onClick={() => navigate('/tours')}>
+        <div className="logo" onClick={() => navigate('/')}>
           <Logo />
           <div>
             <h1>Darubini Travels</h1>
@@ -49,6 +49,9 @@ export const Header = () => {
         <nav className="nav">
           {isAuthenticated ? (
             <>
+              <button className="nav-link" onClick={() => navigate('/')}>
+                Home
+              </button>
               <button className="nav-link" onClick={() => navigate('/tours')}>
                 Tours
               </button>
@@ -65,6 +68,9 @@ export const Header = () => {
             </>
           ) : (
             <>
+              <button className="nav-link" onClick={() => navigate('/')}>
+                Home
+              </button>
               <button className="nav-link" onClick={() => navigate('/login')}>
                 Login
               </button>

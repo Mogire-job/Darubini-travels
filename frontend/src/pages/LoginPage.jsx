@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { authAPI } from '../services/api';
 import { useAuthStore } from '../services/store';
 import './Auth.css';
@@ -40,6 +40,9 @@ export const LoginPage = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const login = useAuthStore((state) => state.login);
+  const [searchParams] = useSearchParams();
+  
+  const redirectTo = searchParams.get('redirect');
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -60,7 +63,12 @@ export const LoginPage = () => {
         access: response.data.access,
         refresh: response.data.refresh,
       });
-      navigate('/tours');
+
+      if (redirectTo) {
+        navigate(redirectTo);
+      } else {
+        navigate('/tours');
+      }
     } catch (err) {
       setError(err.response?.data?.error || 'Invalid email or password');
     } finally {
@@ -76,6 +84,12 @@ export const LoginPage = () => {
           <h1>Welcome Back</h1>
           <p className="auth-subtitle">Sign in to continue your adventure</p>
         </div>
+
+        {redirectTo && (
+          <div className="redirect-notice">
+            <p>Please sign in to complete your booking</p>
+          </div>
+        )}
 
         {error && (
           <div className="error-message">

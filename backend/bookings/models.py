@@ -10,7 +10,7 @@ class Booking(models.Model):
         ('cancelled', 'Cancelled'),
     ]
     
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='bookings')
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='bookings', null=True, blank=True)
     tour = models.ForeignKey(Tour, on_delete=models.CASCADE, related_name='bookings')
     booking_date = models.DateField()
     number_of_people = models.IntegerField()
@@ -19,12 +19,19 @@ class Booking(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     
+    # Guest booking information (for non-authenticated users)
+    guest_first_name = models.CharField(max_length=100, blank=True)
+    guest_last_name = models.CharField(max_length=100, blank=True)
+    guest_email = models.EmailField(blank=True)
+    guest_phone = models.CharField(max_length=20, blank=True)
+    
     class Meta:
         db_table = 'bookings'
         ordering = ['-created_at']
     
     def __str__(self):
-        return f"{self.user.username} - {self.tour.name} ({self.booking_date})"
+        guest_name = f"{self.guest_first_name} {self.guest_last_name}" if self.guest_first_name else self.user.username
+        return f"{guest_name} - {self.tour.name} ({self.booking_date})"
     
     def save(self, *args, **kwargs):
         """Auto-calculate total price"""

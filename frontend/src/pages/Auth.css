@@ -46,7 +46,22 @@
 
 .auth-header {
   text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
+}
+
+.redirect-notice {
+  background: linear-gradient(135deg, rgba(139, 90, 43, 0.1) 0%, rgba(210, 105, 30, 0.1) 100%);
+  border: 1px solid rgba(139, 90, 43, 0.2);
+  border-radius: var(--border-radius-sm);
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.redirect-notice p {
+  color: var(--primary-color);
+  font-size: 14px;
+  margin: 0;
 }
 
 .auth-logo {
