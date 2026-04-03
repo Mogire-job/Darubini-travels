@@ -11,6 +11,7 @@ class BookingSerializer(serializers.ModelSerializer):
         model = Booking
         fields = [
             'id', 
+            'booking_reference',
             'user', 
             'tour', 
             'tour_details', 
@@ -23,8 +24,10 @@ class BookingSerializer(serializers.ModelSerializer):
             'guest_last_name',
             'guest_email',
             'guest_phone',
+            'decline_reason',
+            'decline_notes',
         ]
-        read_only_fields = ['id', 'user', 'total_price', 'created_at']
+        read_only_fields = ['id', 'booking_reference', 'user', 'total_price', 'created_at']
     
     def create(self, validated_data):
         # If user is authenticated, use their info

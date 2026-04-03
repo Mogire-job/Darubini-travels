@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { toursAPI, bookingsAPI } from '../services/api';
-import { useAuthStore } from '../services/store';
 import './BookingPage.css';
 
 const CalendarIcon = () => (
@@ -63,8 +62,6 @@ export const BookingPage = () => {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [termsAccepted, setTermsAccepted] = useState(false);
-  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
-  const user = useAuthStore((state) => state.user);
   const [formData, setFormData] = useState({
     guest_first_name: '',
     guest_last_name: '',
@@ -79,7 +76,6 @@ export const BookingPage = () => {
 
   useEffect(() => {
     fetchTourDetails();
-    loadPendingBooking();
   }, [tourId]);
 
   const fetchTourDetails = async () => {
@@ -95,66 +91,16 @@ export const BookingPage = () => {
     }
   };
 
-  const loadPendingBooking = () => {
-    const pending = localStorage.getItem('pendingBooking');
-    const userData = useAuthStore.getState().user;
-    
-    if (pending) {
-      try {
-        const data = JSON.parse(pending);
-        if (data.tourId === tourId) {
-          setFormData({
-            guest_first_name: data.guest_first_name || '',
-            guest_last_name: data.guest_last_name || '',
-            guest_email: data.guest_email || '',
-            guest_phone: data.guest_phone || '',
-            booking_date: data.booking_date || '',
-            number_of_people: data.number_of_people || 1,
-            special_requests: data.special_requests || '',
-            emergency_contact: data.emergency_contact || '',
-            emergency_phone: data.emergency_phone || '',
-          });
-          setTermsAccepted(data.termsAccepted || false);
-        }
-      } catch (e) {
-        console.error('Error loading pending booking:', e);
-      }
-    } else if (userData) {
-      setFormData((prev) => ({
-        ...prev,
-        guest_first_name: userData.first_name || '',
-        guest_last_name: userData.last_name || '',
-        guest_email: userData.email || '',
-        guest_phone: userData.phone || '',
-      }));
-    }
-  };
-
-  const savePendingBooking = (data) => {
-    localStorage.setItem('pendingBooking', JSON.stringify({
-      ...data,
-      tourId,
-      termsAccepted,
-    }));
-  };
-
-  const clearPendingBooking = () => {
-    localStorage.removeItem('pendingBooking');
-  };
-
   const handleChange = (e) => {
     const { name, value } = e.target;
-    const newData = {
-      ...formData,
+    setFormData((prev) => ({
+      ...prev,
       [name]: name === 'number_of_people' ? parseInt(value) : value,
-    };
-    setFormData(newData);
-    savePendingBooking(newData);
+    }));
   };
 
   const handleTermsChange = (checked) => {
     setTermsAccepted(checked);
-    savePendingBooking({ ...formData, termsAccepted: checked });
   };
 
   const handleSubmit = async (e) => {
@@ -175,12 +121,6 @@ export const BookingPage = () => {
       return;
     }
     
-    if (!isAuthenticated) {
-      savePendingBooking(formData);
-      navigate(`/login?redirect=/booking/${tourId}`);
-      return;
-    }
-    
     setSubmitting(true);
     setError('');
 
@@ -197,7 +137,8 @@ export const BookingPage = () => {
         emergency_phone: formData.emergency_phone,
       };
       const response = await bookingsAPI.create(bookingData);
-      clearPendingBooking();
+      localStorage.setItem('lastBookingReference', response.data.booking_reference);
+      localStorage.setItem('lastBookingEmail', formData.guest_email);
       navigate(`/payment/${response.data.id}`);
     } catch (err) {
       setError(err.response?.data?.message || 'Booking failed. Please try again.');
@@ -400,9 +341,7 @@ export const BookingPage = () => {
                   <button
                     type="button"
                     onClick={() => {
-                      const newData = { ...formData, number_of_people: Math.max(1, formData.number_of_people - 1) };
-                      setFormData(newData);
-                      savePendingBooking(newData);
+                      setFormData((prev) => ({ ...prev, number_of_people: Math.max(1, prev.number_of_people - 1) }));
                     }}
                   >
                     −
@@ -420,9 +359,7 @@ export const BookingPage = () => {
                   <button
                     type="button"
                     onClick={() => {
-                      const newData = { ...formData, number_of_people: Math.min(12, formData.number_of_people + 1) };
-                      setFormData(newData);
-                      savePendingBooking(newData);
+                      setFormData((prev) => ({ ...prev, number_of_people: Math.min(12, prev.number_of_people + 1) }));
                     }}
                   >
                     +

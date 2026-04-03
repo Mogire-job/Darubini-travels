@@ -274,13 +274,13 @@ export const LandingPage = () => {
         <div className="container">
           <div className="cta-content">
             <h2>Ready to Start Your Adventure?</h2>
-            <p>Join thousands of travelers who have discovered the world with Darubini Travels</p>
+            <p>Explore our amazing tours and book your dream destination today!</p>
             <div className="cta-buttons">
-              <Link to="/register" className="btn btn-white btn-large">
-                Get Started Free
+              <Link to="/tours" className="btn btn-white btn-large">
+                Explore Tours
               </Link>
-              <Link to="/login" className="btn btn-outline-white btn-large">
-                Sign In
+              <Link to="/track-booking" className="btn btn-outline-white btn-large">
+                Track Booking
               </Link>
             </div>
           </div>

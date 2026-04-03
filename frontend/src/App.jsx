@@ -1,17 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { authAPI } from './services/api';
-import { useAuthStore } from './services/store';
 import { Header } from './components/Header';
-import { PrivateRoute, PublicRoute } from './components/ProtectedRoute';
-import { LoginPage } from './pages/LoginPage';
-import { RegisterPage } from './pages/RegisterPage';
 import { LandingPage } from './pages/LandingPage';
 import { ToursPage } from './pages/ToursPage';
 import { BookingPage } from './pages/BookingPage';
 import { PaymentPage } from './pages/PaymentPage';
 import { BookingSuccessPage } from './pages/SuccessPage';
 import { MyBookingsPage } from './pages/MyBookingsPage';
+import { TrackBookingPage } from './pages/TrackBookingPage';
+import { HostLoginPage } from './pages/HostLoginPage';
+import { HostDashboardPage } from './pages/HostDashboardPage';
 import './App.css';
 
 const FooterLogo = () => (
@@ -75,9 +73,8 @@ const Footer = () => {
           <h3>Quick Links</h3>
           <ul className="footer-links">
             <li><a href="/tours">Our Tours</a></li>
+            <li><a href="/track-booking">Track Booking</a></li>
             <li><a href="/my-bookings">My Bookings</a></li>
-            <li><a href="/register">Create Account</a></li>
-            <li><a href="/login">Sign In</a></li>
           </ul>
         </div>
 
@@ -124,89 +121,27 @@ const Footer = () => {
 };
 
 function App() {
-  const setUser = useAuthStore((state) => state.setUser);
-  const setAuthenticated = useAuthStore((state) => state.setAuthenticated);
-  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
-
-  useEffect(() => {
-    const checkAuth = async () => {
-      const token = localStorage.getItem('access_token');
-      if (token) {
-        try {
-          const response = await authAPI.getProfile();
-          setUser(response.data);
-          setAuthenticated(true);
-        } catch (error) {
-          console.error('Failed to fetch user profile:', error);
-          localStorage.removeItem('access_token');
-          localStorage.removeItem('refresh_token');
-          setAuthenticated(false);
-        }
-      }
-    };
-
-    checkAuth();
-  }, [setUser, setAuthenticated]);
-
   return (
     <BrowserRouter>
       <div className="app">
         <Header />
         <main className="main-content">
           <Routes>
-            {/* Public Landing Page */}
+            {/* Public Routes */}
             <Route path="/" element={<LandingPage />} />
-
-            {/* Public Tours Page */}
             <Route path="/tours" element={<ToursPage />} />
-
-            {/* Public Booking Page (guests can fill form, but must login to submit) */}
             <Route path="/booking/:tourId" element={<BookingPage />} />
-
-            {/* Auth Routes */}
-            <Route
-              path="/login"
-              element={
-                <PublicRoute>
-                  <LoginPage />
-                </PublicRoute>
-              }
-            />
-            <Route
-              path="/register"
-              element={
-                <PublicRoute>
-                  <RegisterPage />
-                </PublicRoute>
-              }
-            />
-
-            {/* Protected Routes */}
-            <Route
-              path="/payment/:bookingId"
-              element={
-                <PrivateRoute>
-                  <PaymentPage />
-                </PrivateRoute>
-              }
-            />
-            <Route
-              path="/booking-success"
-              element={
-                <PrivateRoute>
-                  <BookingSuccessPage />
-                </PrivateRoute>
-              }
-            />
-            <Route
-              path="/my-bookings"
-              element={
-                <PrivateRoute>
-                  <MyBookingsPage />
-                </PrivateRoute>
-              }
-            />
-
+            <Route path="/track-booking" element={<TrackBookingPage />} />
+            <Route path="/my-bookings" element={<MyBookingsPage />} />
+            
+            {/* Payment Routes */}
+            <Route path="/payment/:bookingId" element={<PaymentPage />} />
+            <Route path="/booking-success" element={<BookingSuccessPage />} />
+            
+            {/* Host Admin Routes */}
+            <Route path="/host" element={<HostLoginPage />} />
+            <Route path="/host/dashboard" element={<HostDashboardPage />} />
+            
             {/* Fallback */}
             <Route path="*" element={<Navigate to="/" />} />
           </Routes>

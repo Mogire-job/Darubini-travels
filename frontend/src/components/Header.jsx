@@ -1,6 +1,5 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuthStore } from '../services/store';
 import './Header.css';
 
 const Logo = () => (
@@ -21,19 +20,6 @@ const Logo = () => (
 
 export const Header = () => {
   const navigate = useNavigate();
-  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
-  const user = useAuthStore((state) => state.user);
-  const logout = useAuthStore((state) => state.logout);
-
-  const handleLogout = () => {
-    logout();
-    navigate('/');
-  };
-
-  const getInitials = (username) => {
-    if (!username) return '?';
-    return username.slice(0, 2).toUpperCase();
-  };
 
   return (
     <header className="header">
@@ -47,38 +33,18 @@ export const Header = () => {
         </div>
 
         <nav className="nav">
-          {isAuthenticated ? (
-            <>
-              <button className="nav-link" onClick={() => navigate('/')}>
-                Home
-              </button>
-              <button className="nav-link" onClick={() => navigate('/tours')}>
-                Tours
-              </button>
-              <button className="nav-link" onClick={() => navigate('/my-bookings')}>
-                My Bookings
-              </button>
-              <div className="user-menu">
-                <div className="user-avatar">{getInitials(user?.username)}</div>
-                <span className="user-name">{user?.username}</span>
-                <button className="nav-link logout" onClick={handleLogout}>
-                  Logout
-                </button>
-              </div>
-            </>
-          ) : (
-            <>
-              <button className="nav-link" onClick={() => navigate('/')}>
-                Home
-              </button>
-              <button className="nav-link" onClick={() => navigate('/login')}>
-                Login
-              </button>
-              <button className="nav-link btn-register" onClick={() => navigate('/register')}>
-                Register
-              </button>
-            </>
-          )}
+          <button className="nav-link" onClick={() => navigate('/')}>
+            Home
+          </button>
+          <button className="nav-link" onClick={() => navigate('/tours')}>
+            Tours
+          </button>
+          <button className="nav-link" onClick={() => navigate('/track-booking')}>
+            Track Booking
+          </button>
+          <button className="nav-link" onClick={() => navigate('/my-bookings')}>
+            My Bookings
+          </button>
         </nav>
       </div>
     </header>

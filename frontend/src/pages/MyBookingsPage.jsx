@@ -13,23 +13,46 @@ const SuitcaseIcon = () => (
 );
 
 export const MyBookingsPage = () => {
+  const [email, setEmail] = useState('');
   const [bookings, setBookings] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [hasSearched, setHasSearched] = useState(false);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    fetchBookings();
-  }, []);
+  const handleSearch = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError('');
+    setBookings([]);
+    setHasSearched(true);
 
-  const fetchBookings = async () => {
     try {
-      const response = await bookingsAPI.list();
-      setBookings(response.data.results || response.data);
-      setError('');
+      const allBookings = [];
+      let page = 1;
+      let hasMore = true;
+
+      while (hasMore) {
+        const response = await bookingsAPI.list();
+        const results = response.data.results || response.data;
+        const filtered = results.filter(b => 
+          b.guest_email?.toLowerCase() === email.toLowerCase()
+        );
+        allBookings.push(...filtered);
+        
+        if (response.data.next) {
+          page++;
+        } else {
+          hasMore = false;
+        }
+      }
+
+      setBookings(allBookings);
+      if (allBookings.length === 0) {
+        setError('No bookings found for this email address');
+      }
     } catch (err) {
-      setError('Failed to load bookings');
-      console.error(err);
+      setError('Failed to search bookings');
     } finally {
       setLoading(false);
     }
@@ -48,23 +71,14 @@ export const MyBookingsPage = () => {
     }
   };
 
-  if (loading) {
-    return (
-      <div className="container">
-        <div className="bookings-header">
-          <h1>My Bookings</h1>
-        </div>
-        <div className="loading">Loading your bookings...</div>
-      </div>
-    );
-  }
-
   const getStatusColor = (status) => {
     switch (status) {
       case 'confirmed':
         return 'status-confirmed';
       case 'pending':
         return 'status-pending';
+      case 'declined':
+        return 'status-declined';
       case 'cancelled':
         return 'status-cancelled';
       default:
@@ -72,8 +86,20 @@ export const MyBookingsPage = () => {
     }
   };
 
+  const getDeclineReasonLabel = (reason) => {
+    if (!reason) return '';
+    const labels = {
+      maintenance: 'Under Maintenance',
+      deadline_passed: 'Deadline Passed',
+      fully_booked: 'Fully Booked',
+      other: 'Other',
+    };
+    return labels[reason] || reason;
+  };
+
   const confirmedCount = bookings.filter(b => b.status === 'confirmed').length;
   const pendingCount = bookings.filter(b => b.status === 'pending').length;
+  const declinedCount = bookings.filter(b => b.status === 'declined').length;
 
   return (
     <div className="container">
@@ -82,105 +108,109 @@ export const MyBookingsPage = () => {
         <p>Track and manage your travel adventures</p>
       </div>
 
-      {error && <div className="error-message">{error}</div>}
-
-      {bookings.length === 0 ? (
-        <div className="no-bookings">
-          <SuitcaseIcon />
-          <h3>No Bookings Yet</h3>
-          <p>Start planning your next adventure! Browse our tours and book your dream destination.</p>
-          <button className="btn btn-primary" onClick={() => navigate('/tours')}>
-            Explore Tours
-          </button>
+      {!hasSearched ? (
+        <div className="bookings-search-form">
+          <form onSubmit={handleSearch}>
+            <div className="search-input-group">
+              <input
+                type="email"
+                placeholder="Enter your email address to search bookings"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+              <button type="submit" className="btn btn-primary" disabled={loading}>
+                {loading ? 'Searching...' : 'Search Bookings'}
+              </button>
+            </div>
+          </form>
         </div>
       ) : (
         <>
-          <div style={{display: 'flex', gap: '20px', marginBottom: '30px'}}>
-            <div style={{
-              flex: 1,
-              background: 'white',
-              padding: '20px',
-              borderRadius: 'var(--border-radius-md)',
-              boxShadow: 'var(--shadow-sm)',
-              textAlign: 'center'
-            }}>
-              <div style={{fontSize: '32px', fontWeight: '700', color: 'var(--success-color)'}}>
-                {confirmedCount}
-              </div>
-              <div style={{color: 'var(--text-light)', fontSize: '14px'}}>Confirmed</div>
+          {error && (
+            <div className="error-message">
+              {error}
+              <button className="btn-link" onClick={() => { setHasSearched(false); setError(''); }}>
+                Try different email
+              </button>
             </div>
-            <div style={{
-              flex: 1,
-              background: 'white',
-              padding: '20px',
-              borderRadius: 'var(--border-radius-md)',
-              boxShadow: 'var(--shadow-sm)',
-              textAlign: 'center'
-            }}>
-              <div style={{fontSize: '32px', fontWeight: '700', color: 'var(--warning-color)'}}>
-                {pendingCount}
-              </div>
-              <div style={{color: 'var(--text-light)', fontSize: '14px'}}>Pending</div>
-            </div>
-            <div style={{
-              flex: 1,
-              background: 'white',
-              padding: '20px',
-              borderRadius: 'var(--border-radius-md)',
-              boxShadow: 'var(--shadow-sm)',
-              textAlign: 'center'
-            }}>
-              <div style={{fontSize: '32px', fontWeight: '700', color: 'var(--primary-color)'}}>
-                {bookings.length}
-              </div>
-              <div style={{color: 'var(--text-light)', fontSize: '14px'}}>Total</div>
-            </div>
-          </div>
+          )}
 
-          <div className="bookings-list">
-            {bookings.map((booking) => (
-              <div key={booking.id} className="booking-card slide-in">
-                <div className="booking-header">
-                  <h3>{booking.tour_details?.name}</h3>
-                  <span className={`status ${getStatusColor(booking.status)}`}>
-                    {booking.status.charAt(0).toUpperCase() + booking.status.slice(1)}
-                  </span>
+          {bookings.length > 0 && (
+            <>
+              <div className="bookings-stats">
+                <div className="stat-card">
+                  <div className="stat-value confirmed">{confirmedCount}</div>
+                  <div className="stat-label">Confirmed</div>
                 </div>
-                <div className="booking-details">
-                  <div className="detail-item">
-                    <span className="label">Location</span>
-                    <span>{booking.tour_details?.location}</span>
-                  </div>
-                  <div className="detail-item">
-                    <span className="label">Date</span>
-                    <span>{new Date(booking.booking_date).toLocaleDateString()}</span>
-                  </div>
-                  <div className="detail-item">
-                    <span className="label">Travelers</span>
-                    <span>{booking.number_of_people} {booking.number_of_people === 1 ? 'person' : 'people'}</span>
-                  </div>
-                  <div className="detail-item">
-                    <span className="label">Booking ID</span>
-                    <span>#{booking.id}</span>
-                  </div>
-                  <div className="detail-item">
-                    <span className="label">Total Price</span>
-                    <span className="price">${booking.total_price}</span>
-                  </div>
+                <div className="stat-card">
+                  <div className="stat-value pending">{pendingCount}</div>
+                  <div className="stat-label">Pending</div>
                 </div>
-                {booking.status === 'pending' && (
-                  <div className="booking-actions">
-                    <button
-                      className="btn-cancel"
-                      onClick={() => handleCancel(booking.id)}
-                    >
-                      Cancel Booking
-                    </button>
-                  </div>
-                )}
+                <div className="stat-card">
+                  <div className="stat-value declined">{declinedCount}</div>
+                  <div className="stat-label">Declined</div>
+                </div>
+                <div className="stat-card">
+                  <div className="stat-value">{bookings.length}</div>
+                  <div className="stat-label">Total</div>
+                </div>
               </div>
-            ))}
-          </div>
+
+              <div className="bookings-list">
+                {bookings.map((booking) => (
+                  <div key={booking.id} className="booking-card slide-in">
+                    <div className="booking-header">
+                      <h3>{booking.tour_details?.name}</h3>
+                      <div className="booking-ref">Ref: {booking.booking_reference}</div>
+                    </div>
+                    <div className="booking-details">
+                      <div className="detail-item">
+                        <span className="label">Location</span>
+                        <span>{booking.tour_details?.location}</span>
+                      </div>
+                      <div className="detail-item">
+                        <span className="label">Date</span>
+                        <span>{new Date(booking.booking_date).toLocaleDateString()}</span>
+                      </div>
+                      <div className="detail-item">
+                        <span className="label">Travelers</span>
+                        <span>{booking.number_of_people} {booking.number_of_people === 1 ? 'person' : 'people'}</span>
+                      </div>
+                      <div className="detail-item">
+                        <span className="label">Total Price</span>
+                        <span className="price">${booking.total_price}</span>
+                      </div>
+                    </div>
+                    <div className="booking-status-row">
+                      <span className={`status ${getStatusColor(booking.status)}`}>
+                        {booking.status.charAt(0).toUpperCase() + booking.status.slice(1)}
+                      </span>
+                      {booking.decline_reason && (
+                        <span className="decline-reason">
+                          ({getDeclineReasonLabel(booking.decline_reason)})
+                        </span>
+                      )}
+                    </div>
+                    {booking.status === 'pending' && (
+                      <div className="booking-actions">
+                        <button
+                          className="btn-cancel"
+                          onClick={() => handleCancel(booking.id)}
+                        >
+                          Cancel Booking
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              <button className="btn-link search-another" onClick={() => { setHasSearched(false); setBookings([]); }}>
+                Search with different email
+              </button>
+            </>
+          )}
         </>
       )}
     </div>

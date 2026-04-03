@@ -10,7 +10,7 @@ const apiClient = axios.create({
   }
 });
 
-// Add JWT token to requests
+// Add JWT token to requests (for backward compatibility)
 apiClient.interceptors.request.use((config) => {
   const token = localStorage.getItem('access_token');
   if (token) {
@@ -24,7 +24,6 @@ apiClient.interceptors.response.use(
   (response) => response,
   async (error) => {
     if (error.response?.status === 401) {
-      // Try to refresh token
       const refreshToken = localStorage.getItem('refresh_token');
       if (refreshToken) {
         try {
@@ -36,21 +35,12 @@ apiClient.interceptors.response.use(
         } catch (refreshError) {
           localStorage.removeItem('access_token');
           localStorage.removeItem('refresh_token');
-          window.location.href = '/login';
         }
       }
     }
     return Promise.reject(error);
   }
 );
-
-// Auth API
-export const authAPI = {
-  register: (data) => apiClient.post('/users/register/', data),
-  login: (email, password) => apiClient.post('/users/login/', { email, password }),
-  getProfile: () => apiClient.get('/users/profile/'),
-  updateProfile: (data) => apiClient.put('/users/profile/', data),
-};
 
 // Tours API
 export const toursAPI = {
@@ -69,6 +59,24 @@ export const bookingsAPI = {
   update: (id, data) => apiClient.put(`/bookings/${id}/`, data),
   cancel: (id) => apiClient.post(`/bookings/${id}/cancel/`),
   delete: (id) => apiClient.delete(`/bookings/${id}/`),
+  track: (email, reference) => apiClient.post('/bookings/track/', { email, reference }),
+};
+
+// Host Admin API
+export const hostAPI = {
+  login: (email, password) => apiClient.post('/bookings/host/login/', { email, password }),
+  getBookings: (status = null) => {
+    const url = status ? `/bookings/host/bookings/?status=${status}` : '/bookings/host/bookings/';
+    return apiClient.get(url);
+  },
+  getBooking: (id) => apiClient.get(`/bookings/host/bookings/${id}/`),
+  confirm: (id) => apiClient.post(`/bookings/host/bookings/${id}/confirm/`),
+  decline: (id, reason, notes) => apiClient.post(`/bookings/host/bookings/${id}/decline/`, { 
+    decline_reason: reason, 
+    decline_notes: notes 
+  }),
+  restore: (id) => apiClient.post(`/bookings/host/bookings/${id}/restore/`),
+  cancel: (id) => apiClient.post(`/bookings/host/bookings/${id}/cancel/`),
 };
 
 // Payments API
